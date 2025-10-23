@@ -1,10 +1,6 @@
-FROM python:3.11-slim
-
+FROM python:3.11
 WORKDIR /app
-
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY test_connection.py .
-
-CMD ["python", "test_connection.py"]
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["gunicorn", "auth_service.wsgi:application", "--bind", "0.0.0.0:8000"]

@@ -1,3 +1,9 @@
-psycopg2-binary==2.9.10
-redis==4.5.5
-python-dotenv==1.0.0
+django==5.0
+djangorestframework==3.15
+djangorestframework-simplejwt==5.3
+psycopg2-binary
+redis
+django-cors-headers
+python-dotenv
+gunicorn
+django-redis
